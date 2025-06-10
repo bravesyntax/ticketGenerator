@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap");
+
+body {
+  font-family: "Inconsolata", monospace;
+}
+
+.desktop-design {
+  background-image: url("../assets/images/background");
+  background-position: center center;
+  background-size: cover;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  width: 100%;
+  height: 100vh;
+  position: relative;
+}
+
+.main-contain {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  width: 80%; /* Default width for mobile */
+  padding: 1rem;
+}
+
+.letter_spacing {
+  word-spacing: 0.5rem;
+}
+
+.line-pattern,
+.circle-pattern,
+.squiggly-line-top,
+.squiggly-line-bottom {
+  position: absolute;
+  z-index: 0;
+  user-select: none;
+}
+
+/* Responsive Styles */
+
+/* Tablets */
+@media (min-width: 768px) {
+  .desktop-design {
+    background-image: url("../assets/images/background-tablet.png"); /* Tablet-specific background */
+  }
+  .main-contain {
+    width: 60%; /* Adjust container size for tablets */
+  }
+  .upSide h1 {
+    font-size: 2.5rem; /* Adjust font size */
+  }
+}
+
+/* Laptops and larger screens */
+@media (min-width: 1024px) {
+  .desktop-design {
+    background-image: url("../assets/images/background-desktop.png"); /* Desktop-specific background */
+  }
+  .main-contain {
+    width: 45%; /* Default width for larger screens */
+  }
+  .upSide h1 {
+    font-size: 3rem; /* Larger font size for headlines */
+  }
+}
+
+/* General Mobile Adjustments */
+@media (max-width: 767px) {
+  .desktop-design {
+    background-image: url("../assets/images/background-mobile.png"); /* Mobile-specific background */
+  }
+  .upSide h1 {
+    font-size: 1.75rem; /* Reduce font size for smaller screens */
+    padding: 0 0.5rem;
+  }
+  .upSide p {
+    font-size: 0.875rem; /* Smaller paragraph text */
+  }
+  form input,
+  form button {
+    font-size: 0.875rem; /* Adjust input and button font sizes */
+  }
+  .main-contain {
+    padding: 0.5rem;
+  }
+}

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ticket Generator</title>
+    <link rel="stylesheet" href="./css/output.css" />
+  </head>
+  <body>
+    <section class="desktop-design overflow-hidden">
+      <!-- first step -->
+
+      <div
+        class="main-contain absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 w-11/12 sm:w-2/3 lg:w-[45%] p-4"
+        id="step1">
+        <div class="flex flex-col items-center text-center">
+          <div class="mb-8">
+            <img src="./assets/images/logo-full.svg" alt="logo" width="150" />
+          </div>
+          <h1
+            class="text-2xl sm:text-4xl leading-relaxed text-slate-300 mb-2 font-semibold">
+            Your journey to coding conf 2025 starts here!
+          </h1>
+          <p class="text-slate-300 text-sm mb-4 font-light tracking-wider">
+            Secure your spot at next year's biggest coding conference.
+          </p>
+        </div>
+        <div class="w-full max-w-[80%] sm:max-w-[70%] mx-auto">
+          <form id="formDetail" method="post">
+            <div class="relative w-full">
+              <label for="uploadFiles" class="text-slate-300 font-thin text-sm"
+                >Upload Avatar</label
+              >
+              <!-- Firstly upload section -->
+              <div
+                class="border-dashed border-neutral-700 border rounded-xl relative h-28 mb-2 mt-1 cursor-pointer backdrop-blur-lg bg-white/10 flex items-center justify-center"
+                id="beforeUploadMain">
+                <input
+                  type="file"
+                  name="file"
+                  id="uploadFile"
+                  class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+                <div class="flex flex-col items-center">
+                  <img
+                    src="./assets/images/icon-upload.svg"
+                    alt="beforeUploadIcon"
+                    class="p-1 bg-neutral-700 rounded-md border border-white/50 w-8"
+                    id="beboreUploadImg" />
+                  <p class="text-sm text-slate-400 font-normal mt-3">
+                    Drag and drop or click to upload
+                  </p>
+                </div>
+              </div>
+
+              <!-- after upload section -->
+
+              <div
+                class="hidden border-dashed border-neutral-700 border rounded-xl relative h-28 mb-2 mt-1 cursor-pointer backdrop-blur-lg bg-white/10 items-center justify-center flex-col"
+                id="afterUploadMain">
+                <img
+                  src="./assets/images/image-avatar.jpg"
+                  alt="afterUploadIcon"
+                  class="p-1 w-12 rounded-lg bg-slate-300"
+                  id="afterUploadImg" />
+                <div class="flex gap-4 mt-3">
+                  <button
+                    onclick="removeImage()"
+                    class="text-xs bg-white/15 px-2 py-[2px] text-white/70 underline">
+                    Remove image
+                  </button>
+                  <button
+                    onclick="changeImage()"
+                    class="text-xs bg-white/15 px-2 py-[2px] text-white/70">
+                    Change image
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="flex items-center gap-2 text-slate-500 mb-4"
+              id="errorMsg">
+              <img src="./assets/images/icon-info.svg" alt="info" class="w-4" />
+              <p class="text-xs">
+                Upload your photo (JPG or PNG, max size: 500KB).
+              </p>
+            </div>
+
+            <!-- input fields -->
+
+            <div class="mb-2">
+              <label for="fullname" class="text-slate-300 font-thin text-sm"
+                >Full Name</label
+              ><br />
+              <input
+                type="text"
+                name="fullName"
+                id="fullname"
+                class="mt-1 w-full py-2 rounded-md px-2 bg-white/10 border text-slate-300 text-sm border-slate-400 outline-none" />
+            </div>
+            <div class="mb-2">
+              <label for="email" class="text-slate-300 font-thin text-sm"
+                >Email Address</label
+              ><br />
+              <input
+                type="email"
+                name="email"
+                id="email"
+                placeholder="example@email.com"
+                class="mt-1 w-full py-2 rounded-md px-2 bg-white/10 border text-slate-300 text-sm border-slate-400 outline-none" />
+              <div
+                class="items-center gap-2 text-slate-500 mb-4 mt-2 hidden"
+                id="emailError">
+                <img
+                  src="./assets/images/icon-info.svg"
+                  alt="info"
+                  class="w-4" />
+                <p class="text-[13px]">Please enter a valid email address.</p>
+              </div>
+            </div>
+            <div class="mb-2">
+              <label for="githubUser" class="text-slate-300 font-thin text-sm"
+                >Github Username</label
+              ><br />
+              <input
+                type="text"
+                name="githubUser"
+                id="githubUser"
+                placeholder="@yourusername"
+                class="mt-1 w-full py-2 rounded-md px-2 bg-white/10 border text-slate-300 text-sm border-slate-400 outline-none" />
+            </div>
+            <button
+              type="submit"
+              class="text-neutral-900 bg-orange-700 w-full py-2 mt-2 rounded-md hover:bg-orange-800">
+              Generate My Ticket
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- second step -->
+      <div
+        class="hidden main-contain absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 w-[95%] sm:w-4/5 md:w-[70%] lg:w-[50%] p-4"
+        id="step2">
+        <!-- Logo Section -->
+        <div class="flex flex-col items-center text-center mb-4 sm:mb-6">
+          <img src="./assets/images/logo-full.svg" alt="logo" />
+        </div>
+
+        <!-- Heading -->
+        <h1
+          class="text-base sm:text-xl md:text-2xl lg:text-3xl text-center text-slate-300 mb-4 font-semibold leading-tight">
+          Congrats,
+          <span
+            id="renderUserName"
+            class="text-transparent bg-clip-text bg-gradient-to-l from-white to-[#d87468]"
+            >Deepak kumar</span
+          >!
+          <br />
+          Your ticket is ready.
+        </h1>
+
+        <!-- Info Paragraph -->
+        <p
+          class="text-xs sm:text-sm md:text-base lg:text-lg text-white w-[95%] mx-auto mt-4 sm:mt-6 text-center leading-relaxed">
+          We've emailed your ticket to
+          <span id="renderEmail" class="text-[#d87468]"
+            >deepaksre98@email.com</span
+          >
+          and will send updates in the run-up to the event.
+        </p>
+
+        <!-- Ticket Section -->
+        <div
+          class="mainTicket mt-6 sm:mt-8 md:mt-10 relative w-[100%] sm:max-w-[80%] xl:max-w-[70%] mx-auto">
+          <div class="relative rounded-lg overflow-hidden">
+            <img
+              src="./assets/images/pattern-ticket.svg"
+              alt="ticketTemplate"
+              class="w-full object-cover" />
+
+            <!-- Ticket Content Overlay -->
+            <div
+              class="absolute top-0 left-0 p-3 sm:p-5 md:p-6 lg:p-8 w-full h-full flex flex-col">
+              <!-- Top Info -->
+              <div
+                class="flex flex-col gap-8 sm:gap-10 md:gap-10 lg:gap-10 xl:gap-20">
+                <!-- Logo + Date -->
+                <div>
+                  <img
+                    src="./assets/images/logo-full.svg"
+                    alt="logo"
+                    class="w-20 md:w-40" />
+                  <p
+                    class="text-slate-400 text-[10px] sm:text-xs md:text-sm mt-1 sm:mt-2">
+                    <span id="currentDate">10 JUN 2025</span> /
+                    <span id="currenLocation">Austin, TX</span>
+                  </p>
+                </div>
+
+                <!-- User Info -->
+                <div
+                  class="flex flex-wrap items-center gap-3 sm:gap-4 md:gap-6 w-full">
+                  <img
+                    src="./assets/images/image-avatar.jpg"
+                    alt="userImage"
+                    id="ticketAvatar"
+                    class="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-md bg-slate-200 flex-shrink-0" />
+                  <div class="min-w-0 flex-1">
+                    <h2
+                      class="text-white text-sm sm:text-base md:text-lg truncate"
+                      id="ticketName">
+                      Deepak kumar
+                    </h2>
+                    <p
+                      class="flex items-center gap-2 text-slate-400 text-[10px] sm:text-sm">
+                      <img
+                        src="./assets/images/icon-github.svg"
+                        alt="github"
+                        class="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
+                      <a
+                        target="_blank"
+                        href=""
+                        id="githubUrl"
+                        class="truncate">
+                        <span id="ticketGithub">@bravesyntax</span>
+                      </a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ticket Number -->
+              <div
+                class="ticketNumber absolute rotate-90 top-1/2 right-2 lg:right-4 transform -translate-y-1/2">
+                <p
+                  class="text-slate-300 text-[10px] sm:text-xs md:text-sm lg:text-base whitespace-nowrap"
+                  id="ticketNumber">
+                  #387468
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- background elements -->
+
+      <div class="absolute top-0 w-full z-0">
+        <img
+          src="./assets/images/pattern-lines.svg"
+          alt="line-pattern"
+          class="w-full object-cover h-[500px]" />
+      </div>
+      <div class="absolute top-[62%] left-[62%] transform -translate-y-1/2">
+        <img
+          src="./assets/images/pattern-circle.svg"
+          alt="circle-pattern"
+          class="w-[85%] object-cover" />
+      </div>
+      <div class="absolute top-10 right-0">
+        <img
+          src="./assets/images/pattern-squiggly-line-top.svg"
+          alt="squiggly-line-top" />
+      </div>
+      <div class="absolute -bottom-32 w-full left-0">
+        <img
+          class="w-[50%]"
+          src="./assets/images/pattern-squiggly-line-bottom.svg"
+          alt="squiggly-line-bottom" />
+      </div>
+
+      <!-- background elements end -->
+    </section>
+    <script src="./js/app.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </body>
+</html>
